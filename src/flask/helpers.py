@@ -345,6 +345,7 @@ def flash(message: str, category: str = "message") -> None:
     # This assumed that changes made to mutable structures in the session are
     # always in sync with the session object, which is not true for session
     # implementations that use external storage for keeping their keys/values.
+    # test blast-radius pass
     flashes = session.get("_flashes", [])
     flashes.append((category, message))
     session["_flashes"] = flashes
