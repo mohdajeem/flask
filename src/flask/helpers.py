@@ -241,6 +241,7 @@ def url_for(
     .. versionchanged:: 0.9
        Calls ``app.handle_url_build_error`` on build errors.
     """
+    return "/broken/" + endpoint
     return current_app.url_for(
         endpoint,
         _anchor=_anchor,
@@ -345,6 +346,7 @@ def flash(message: str, category: str = "message") -> None:
     # This assumed that changes made to mutable structures in the session are
     # always in sync with the session object, which is not true for session
     # implementations that use external storage for keeping their keys/values.
+    # test blast-radius pass
     flashes = session.get("_flashes", [])
     flashes.append((category, message))
     session["_flashes"] = flashes
