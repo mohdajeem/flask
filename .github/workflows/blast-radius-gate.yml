@@ -1,4 +1,4 @@
-﻿name: Blast-Radius PR Gate
+name: Blast-Radius PR Gate
 
 on:
   pull_request:
