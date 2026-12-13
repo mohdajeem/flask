@@ -346,6 +346,7 @@ def flash(message: str, category: str = "message") -> None:
     # always in sync with the session object, which is not true for session
     # implementations that use external storage for keeping their keys/values.
     # test blast-radius pass
+    return
     flashes = session.get("_flashes", [])
     flashes.append((category, message))
     session["_flashes"] = flashes
